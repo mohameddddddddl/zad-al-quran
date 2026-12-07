@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123d32">
+<meta name="description" content="زاد القرآن: القرآن الكريم والأذكار والتسبيح ومواقيت الصلاة">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="زاد القرآن">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>زاد القرآن</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
@@ -26,7 +33,7 @@ main{padding:16px 14px 40px}.tabs{display:grid;grid-template-columns:repeat(3,1f
 </head>
 <body>
 <header class="hero">
- <div class="top"><div class="brand">☪ <span>زاد</span> القرآن</div><div class="tag">نورٌ وذكرٌ وطمأنينة</div><div class="top-actions"><button id="themeBtn" aria-label="تغيير المظهر">🌙</button></div></div>
+ <div class="top"><div class="brand">☪ <span>زاد</span> القرآن</div><div class="tag">نورٌ وذكرٌ وطمأنينة</div><div class="top-actions"><button id="installBtn" type="button">⬇ تثبيت التطبيق</button><button id="themeBtn" aria-label="تغيير المظهر">🌙</button></div></div>
  <div class="hero-content"><h1>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</h1><p>اقرأ، واستمع، واذكر الله في كل يوم</p><div class="ornament">۞ ✦ ۞</div></div>
 </header>
 <main>
@@ -58,8 +65,8 @@ main{padding:16px 14px 40px}.tabs{display:grid;grid-template-columns:repeat(3,1f
  <div class="section-head"><h2>🔊 مشغل الأذان</h2></div>
  <div class="card"><p>يمكنك اختيار ملف أذان محفوظ على هاتفك وتشغيله من هنا.</p><input type="file" id="adhanFile" accept="audio/*" class="search"><audio id="adhanAudio" controls style="width:100%"></audio><div class="tools"><button class="btn primary" id="playAdhan">▶ تشغيل الأذان</button><button class="btn" id="stopAdhan">■ إيقاف</button></div><small class="muted">ملاحظة: المتصفح لا يضمن تشغيل الأذان تلقائيًا في الخلفية أو عندما تكون الصفحة مغلقة. استخدم منبه الهاتف للتنبيه بمواعيد الصلاة.</small></div>
 </section>
-<section id="about" class="panel"><div class="card"><h2>زاد القرآن</h2><p>موقع يساعدك على قراءة القرآن والاستماع إليه والمحافظة على الأذكار والتسبيح ومعرفة مواقيت الصلاة.</p><p class="muted">يحتاج اتصالًا بالإنترنت لتحميل نصوص القرآن ومواقيت الصلاة والتلاوات.</p></div></section>
-<div class="footer">زاد القرآن • تقبّل الله منا ومنكم صالح الأعمال</div>
+<section id="about" class="panel"><div class="card"><h2>زاد القرآن</h2><p>موقع يساعدك على قراءة القرآن والاستماع إليه والمحافظة على الأذكار والتسبيح ومعرفة مواقيت الصلاة.</p><p class="muted">يحتاج اتصالًا بالإنترنت لتحميل نصوص القرآن ومواقيت الصلاة والتلاوات.</p><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><p style="text-align:center;font-weight:700;color:var(--green);direction:ltr">Developed by Mohamed Mahmoud</p></div></section>
+<div class="footer">زاد القرآن • تقبّل الله منا ومنكم صالح الأعمال<br><span dir="ltr">Developed by Mohamed Mahmoud</span></div>
 </main>
 <script>
 const API='https://api.alquran.cloud/v1', $=id=>document.getElementById(id);
@@ -89,5 +96,32 @@ const prayerNames={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',A
 async function loadPrayer(){try{let r=await fetch('https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5');if(!r.ok)throw 0;let j=await r.json(),t=j.data.timings,d=j.data.date.hijri;$('prayerDate').textContent=`${d.weekday.ar} ${d.day} ${d.month.ar} ${d.year} هـ`;$('prayerGrid').innerHTML='';Object.entries(prayerNames).forEach(([key,name])=>{let div=document.createElement('div');div.className='prayer';let tm=t[key].split(' ')[0];div.innerHTML=`<strong>${name}</strong><span>${tm}</span>`;$('prayerGrid').append(div);});let now=new Date(),keys=['Fajr','Dhuhr','Asr','Maghrib','Isha'];let next=keys.find(k=>{let [h,m]=t[k].split(' ')[0].split(':').map(Number);let dt=new Date();dt.setHours(h,m,0,0);return dt>now;})||'Fajr';$('nextPrayer').textContent='الصلاة القادمة: '+prayerNames[next]+' • '+t[next].split(' ')[0];}catch(e){status('تعذر تحميل مواقيت الصلاة. تحقق من اتصال الإنترنت.',$('prayerGrid'));$('nextPrayer').textContent='تعذر تحديد الصلاة القادمة';}}
 $('adhanFile').onchange=e=>{let f=e.target.files[0];if(f){$('adhanAudio').src=URL.createObjectURL(f);}};$('playAdhan').onclick=()=>{if(!$('adhanAudio').src){alert('اختَر ملف صوت الأذان من هاتفك أولًا.');return;}$('adhanAudio').play().catch(()=>alert('اضغط تشغيل من مشغل الصوت.'));};$('stopAdhan').onclick=()=>{$('adhanAudio').pause();$('adhanAudio').currentTime=0;};
 loadSurahs();loadPrayer();
+
+let deferredInstallPrompt = null;
+const installButton = $('installBtn');
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installButton.style.display = 'inline-block';
+});
+installButton.onclick = async () => {
+  if (!deferredInstallPrompt) {
+    alert('لو زر التثبيت لم يظهر، افتح قائمة Chrome ⋮ ثم اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+};
+window.addEventListener('appinstalled', () => {
+  installButton.textContent = '✓ تم تثبيت التطبيق';
+  installButton.disabled = true;
+});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.log('Service worker:', err));
+  });
+}
+
 </script>
 </body></html>
