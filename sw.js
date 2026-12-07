@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zad-al-quran-v2';
+const CACHE_NAME = 'zad-al-quran-v3';
 const APP_FILES = [
   './',
   './index.html',
