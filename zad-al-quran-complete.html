@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d32">
+<title>زاد القرآن</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f6f4ec;--card:#fffefa;--ink:#25352e;--muted:#77847c;--green:#123d32;--green2:#1c5948;--gold:#d6b875;--line:#e8e3d6;--soft:#edf2ec;--shadow:0 8px 25px #173b2c0b}
+[data-theme="dark"]{--bg:#101a17;--card:#192621;--ink:#e9eee9;--muted:#a4b2a9;--green:#d7e8dc;--green2:#b9d4c3;--gold:#d6b875;--line:#304139;--soft:#26382f;--shadow:0 8px 25px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',sans-serif;transition:.2s}button,input,select{font:inherit}button{cursor:pointer}
+.hero{background:radial-gradient(circle at 15% 10%,#28614d,transparent 35%),linear-gradient(135deg,#0d2e27,#174b3d);color:#fff;padding:18px 16px 30px;border-radius:0 0 28px 28px}
+.top,.hero-content,main{max-width:1000px;margin-left:auto;margin-right:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:22px;font-weight:800;color:#f5e8c5}.brand span{color:var(--gold)}.tag{font-size:11px;border:1px solid #ffffff40;border-radius:30px;padding:6px 10px;color:#f3e7c9}
+.top-actions{display:flex;gap:7px}.top-actions button{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:12px;padding:8px 10px}
+.hero-content{text-align:center;margin-top:24px}.hero h1{font:700 clamp(29px,6vw,43px) 'Amiri',serif;color:#f8edcf;margin:0 0 5px}.hero p{margin:0;color:#d6e2d9;font-size:13px}.ornament{color:var(--gold);font-size:20px;margin-top:8px}
+main{padding:16px 14px 40px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:11px 5px;font-size:13px;font-weight:700}.tab.active{background:var(--green);color:var(--bg);border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 11px}h2{font-size:18px;margin:0;color:var(--green)}.muted{color:var(--muted);font-size:12px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}.quick-card,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow)}.quick-card{text-align:center}.quick-card b{display:block;color:var(--green);font-size:17px}.quick-card small{color:var(--muted);font-size:11px}
+.search{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:12px;margin:0 0 12px;outline:none}.surah-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.surah{display:flex;align-items:center;gap:10px;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;min-width:0;color:var(--ink)}.num{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;background:var(--soft);color:var(--green);border-radius:10px;font-weight:700}.surah-info{min-width:0;flex:1}.surah-info strong{display:block;font-size:14px}.surah-info small{display:block;color:var(--muted);font-size:10px}.surah-name{font:19px 'Amiri';color:var(--green)}
+.reader{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0}.reader.active{display:block}.reader-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.reader-title{font:27px 'Amiri';color:var(--green);margin:0}.tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}select,.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 11px;color:var(--ink)}.btn.primary{background:var(--green);color:var(--bg);border-color:var(--green)}.bismillah{text-align:center;font:26px 'Amiri';color:var(--green);padding:13px 4px;border-bottom:1px solid var(--line)}.ayah{font:24px/2.1 'Amiri';padding:10px 3px;border-bottom:1px solid var(--line);margin:0}.ayah-number{font:12px 'Cairo';color:#b08b45;border:1px solid #c9ad70;border-radius:50%;width:27px;height:27px;display:inline-grid;place-items:center;margin:0 4px}.status{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+.adhkar-list{display:grid;gap:10px}.dhikr{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px}.dhikr p{font:22px/1.9 'Amiri';margin:0 0 8px}.dhikr small{color:var(--muted)}.dhikr button{float:left}
+.counter{text-align:center;padding:22px}.count{font-size:54px;font-weight:800;color:var(--green);margin:12px}.counter-circle{width:180px;height:180px;border-radius:50%;border:8px solid var(--gold);display:grid;place-items:center;margin:18px auto;background:var(--soft)}.counter-circle button{width:145px;height:145px;border:0;border-radius:50%;background:var(--green);color:var(--bg);font-size:25px;font-weight:700}.prayer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.prayer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center}.prayer strong{display:block;color:var(--green);font-size:15px}.prayer span{font-size:19px;font-weight:700}.footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 5px}
+@media(max-width:560px){.surah-list{grid-template-columns:1fr}.hero{padding-top:16px}.tag{display:none}.quick-card{padding:10px 4px}.tabs{gap:6px}.tab{font-size:12px}.prayer-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="top"><div class="brand">☪ <span>زاد</span> القرآن</div><div class="tag">نورٌ وذكرٌ وطمأنينة</div><div class="top-actions"><button id="themeBtn" aria-label="تغيير المظهر">🌙</button></div></div>
+ <div class="hero-content"><h1>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</h1><p>اقرأ، واستمع، واذكر الله في كل يوم</p><div class="ornament">۞ ✦ ۞</div></div>
+</header>
+<main>
+<nav class="tabs" aria-label="أقسام الموقع">
+<button class="tab active" data-panel="quran">📖 القرآن</button><button class="tab" data-panel="adhkar">🤲 الأذكار</button><button class="tab" data-panel="tasbeeh">📿 التسبيح</button><button class="tab" data-panel="prayer">🕌 الصلاة</button><button class="tab" data-panel="adhan">🔊 الأذان</button><button class="tab" data-panel="about">ℹ️ حول</button>
+</nav>
+<section id="quran" class="panel active">
+ <div class="quick"><div class="quick-card"><b id="surahCount">١١٤</b><small>سورة</small></div><div class="quick-card"><b>القرآن الكريم</b><small>بالرسم العثماني</small></div><div class="quick-card"><b>استماع</b><small>تلاوات قرآنية</small></div></div>
+ <div id="reader" class="reader"><div class="reader-top"><div><h2 class="reader-title" id="readerTitle">سورة الفاتحة</h2><small id="readerMeta" class="muted"></small></div><button class="btn" id="closeReader">✕ إغلاق</button></div>
+ <div class="tools"><select id="reciter"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.abdulbasit">عبد الباسط عبد الصمد</option><option value="ar.husary">محمود خليل الحصري</option><option value="ar.minshawi">محمد صديق المنشاوي</option></select><button class="btn primary" id="playSurah">▶ استمع للسورة</button><button class="btn" id="stopAudio">■ إيقاف</button></div>
+ <audio id="audio" controls style="width:100%;margin:5px 0 12px"></audio><div id="bismillah" class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div id="ayahs"><div class="status">اختر سورة للبدء</div></div></div>
+ <div class="section-head"><h2>سور القرآن الكريم</h2><span class="muted">١١٤ سورة</span></div><input class="search" id="search" type="search" placeholder="ابحث عن اسم السورة..." autocomplete="off"><div id="surahList" class="surah-list"><div class="status">جاري تحميل السور...</div></div>
+</section>
+<section id="adhkar" class="panel">
+ <div class="section-head"><h2>🤲 الأذكار</h2><span class="muted">أذكار مختارة</span></div>
+ <div class="tools"><button class="btn primary dhikr-filter" data-kind="morning">أذكار الصباح</button><button class="btn dhikr-filter" data-kind="evening">أذكار المساء</button><button class="btn dhikr-filter" data-kind="sleep">أذكار النوم</button><button class="btn dhikr-filter" data-kind="after">بعد الصلاة</button></div>
+ <div id="adhkarList" class="adhkar-list"></div>
+</section>
+<section id="tasbeeh" class="panel">
+ <div class="section-head"><h2>📿 عداد التسبيح</h2><span class="muted">يُحفظ العدد على هذا الجهاز</span></div>
+ <div class="card counter"><select id="tasbeehType"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option><option>اللهم صل وسلم على نبينا محمد</option></select><div class="counter-circle"><button id="countBtn">سبّح</button></div><div class="count" id="count">٠</div><div class="tools" style="justify-content:center"><button class="btn" id="minusBtn">− واحد</button><button class="btn" id="resetCount">تصفير العداد</button></div></div>
+</section>
+<section id="prayer" class="panel">
+ <div class="section-head"><h2>🕌 مواقيت الصلاة</h2><span class="muted" id="prayerDate">جاري تحميل التاريخ...</span></div>
+ <div class="card" style="margin-bottom:12px"><b>📍 القاهرة، مصر</b><p class="muted">طريقة الحساب: الهيئة المصرية العامة للمساحة (طريقة ٥)</p><div id="nextPrayer" style="font-weight:700;color:var(--green)">جاري تحديد الصلاة القادمة...</div></div>
+ <div id="prayerGrid" class="prayer-grid"><div class="status">جاري تحميل المواقيت...</div></div><p class="muted">تُحدّث المواقيت عند فتح الصفحة. قد تختلف دقائق قليلة حسب موقعك.</p>
+</section>
+<section id="adhan" class="panel">
+ <div class="section-head"><h2>🔊 مشغل الأذان</h2></div>
+ <div class="card"><p>يمكنك اختيار ملف أذان محفوظ على هاتفك وتشغيله من هنا.</p><input type="file" id="adhanFile" accept="audio/*" class="search"><audio id="adhanAudio" controls style="width:100%"></audio><div class="tools"><button class="btn primary" id="playAdhan">▶ تشغيل الأذان</button><button class="btn" id="stopAdhan">■ إيقاف</button></div><small class="muted">ملاحظة: المتصفح لا يضمن تشغيل الأذان تلقائيًا في الخلفية أو عندما تكون الصفحة مغلقة. استخدم منبه الهاتف للتنبيه بمواعيد الصلاة.</small></div>
+</section>
+<section id="about" class="panel"><div class="card"><h2>زاد القرآن</h2><p>موقع يساعدك على قراءة القرآن والاستماع إليه والمحافظة على الأذكار والتسبيح ومعرفة مواقيت الصلاة.</p><p class="muted">يحتاج اتصالًا بالإنترنت لتحميل نصوص القرآن ومواقيت الصلاة والتلاوات.</p></div></section>
+<div class="footer">زاد القرآن • تقبّل الله منا ومنكم صالح الأعمال</div>
+</main>
+<script>
+const API='https://api.alquran.cloud/v1', $=id=>document.getElementById(id);
+const arabic=n=>Number(n).toLocaleString('ar-EG');
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.panel));}));
+const savedTheme=localStorage.getItem('zadTheme')||'light';document.documentElement.dataset.theme=savedTheme;$('themeBtn').textContent=savedTheme==='dark'?'☀️':'🌙';
+$('themeBtn').onclick=()=>{let t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('zadTheme',t);$('themeBtn').textContent=t==='dark'?'☀️':'🌙';};
+let surahs=[],currentSurah=null;
+function status(msg,target){target.innerHTML='<div class="status">'+msg+'</div>';}
+async function loadSurahs(){try{let r=await fetch(API+'/surah');if(!r.ok)throw 0;let j=await r.json();surahs=j.data;$('surahCount').textContent=arabic(surahs.length);renderSurahs(surahs);let last=localStorage.getItem('zadLastSurah');if(last){let s=surahs.find(x=>x.number===+last);if(s){let b=document.createElement('button');b.className='btn';b.textContent='↩ متابعة آخر سورة: '+s.name;b.onclick=()=>openSurah(s.number);$('surahList').before(b);}}}catch(e){status('تعذر تحميل السور. تحقق من الإنترنت وحاول مجددًا.',$('surahList'));}}
+function renderSurahs(items){$('surahList').innerHTML='';if(!items.length){status('لا توجد نتائج.',$('surahList'));return;}items.forEach(s=>{let b=document.createElement('button');b.className='surah';b.innerHTML=`<span class="num">${arabic(s.number)}</span><span class="surah-info"><strong>${s.name}</strong><small>${s.revelationType==='Meccan'?'مكية':'مدنية'} • ${arabic(s.numberOfAyahs)} آية</small></span><span class="surah-name">۞</span>`;b.onclick=()=>openSurah(s.number);$('surahList').append(b);});}
+async function openSurah(n){let s=surahs.find(x=>x.number===n);if(!s)return;currentSurah=s;localStorage.setItem('zadLastSurah',n);$('reader').classList.add('active');$('reader').scrollIntoView({behavior:'smooth'});$('readerTitle').textContent=s.name;$('readerMeta').textContent=(s.revelationType==='Meccan'?'مكية':'مدنية')+' • '+arabic(s.numberOfAyahs)+' آية';$('bismillah').classList.toggle('hidden',n===1||n===9);status('جاري تحميل الآيات...',$('ayahs'));$('audio').pause();try{let r=await fetch(`${API}/surah/${n}/quran-uthmani`);if(!r.ok)throw 0;let j=await r.json();$('ayahs').innerHTML='';j.data.ayahs.forEach(a=>{let p=document.createElement('p');p.className='ayah';p.append(document.createTextNode(a.text+' '));let no=document.createElement('span');no.className='ayah-number';no.textContent=arabic(a.numberInSurah);p.append(no);$('ayahs').append(p);});}catch(e){status('تعذر تحميل الآيات. حاول مرة أخرى.',$('ayahs'));}}
+$('search').oninput=e=>renderSurahs(surahs.filter(s=>s.name.includes(e.target.value.trim())||String(s.number).includes(e.target.value.trim())));
+$('closeReader').onclick=()=>{$('reader').classList.remove('active');$('audio').pause();};
+$('playSurah').onclick=async()=>{if(!currentSurah)return;let rec=$('reciter').value,a=$('audio');a.src=`https://cdn.islamic.network/quran/audio-surah/128/${rec}/${currentSurah.number}.mp3`;try{await a.play();}catch(e){alert('تعذر بدء التلاوة. اضغط تشغيل من مشغل الصوت أو جرّب قارئًا آخر.');}};
+$('stopAudio').onclick=()=>{$('audio').pause();$('audio').currentTime=0;};
+const dhikrData={
+morning:[['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','مرة واحدة'],['اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.','مرة واحدة'],['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.','ثلاث مرات'],['سبحان الله وبحمده.','مائة مرة']],
+evening:[['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','مرة واحدة'],['اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.','مرة واحدة'],['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.','ثلاث مرات'],['أعوذ بكلمات الله التامات من شر ما خلق.','ثلاث مرات']],
+sleep:[['باسمك اللهم أموت وأحيا.','عند النوم'],['اللهم قني عذابك يوم تبعث عبادك.','ثلاث مرات'],['سبحان الله.','٣٣ مرة'],['الحمد لله.','٣٣ مرة'],['الله أكبر.','٣٤ مرة']],
+after:[['أستغفر الله.','ثلاث مرات'],['اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.','مرة واحدة'],['سبحان الله.','٣٣ مرة'],['الحمد لله.','٣٣ مرة'],['الله أكبر.','٣٣ مرة']]
+};
+function showAdhkar(kind='morning'){$('adhkarList').innerHTML='';dhikrData[kind].forEach(([txt,repeat])=>{let d=document.createElement('article');d.className='dhikr';let p=document.createElement('p');p.textContent=txt;let sm=document.createElement('small');sm.textContent=repeat;d.append(p,sm);$('adhkarList').append(d);});document.querySelectorAll('.dhikr-filter').forEach(b=>b.classList.toggle('primary',b.dataset.kind===kind));}
+document.querySelectorAll('.dhikr-filter').forEach(b=>b.onclick=()=>showAdhkar(b.dataset.kind));showAdhkar();
+let count=Number(localStorage.getItem('zadTasbeeh')||0);function updateCount(){$('count').textContent=arabic(count);localStorage.setItem('zadTasbeeh',count);}$('countBtn').onclick=()=>{count++;updateCount();};$('minusBtn').onclick=()=>{count=Math.max(0,count-1);updateCount();};$('resetCount').onclick=()=>{if(confirm('تصفير العداد؟')){count=0;updateCount();}};updateCount();
+const prayerNames={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
+async function loadPrayer(){try{let r=await fetch('https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5');if(!r.ok)throw 0;let j=await r.json(),t=j.data.timings,d=j.data.date.hijri;$('prayerDate').textContent=`${d.weekday.ar} ${d.day} ${d.month.ar} ${d.year} هـ`;$('prayerGrid').innerHTML='';Object.entries(prayerNames).forEach(([key,name])=>{let div=document.createElement('div');div.className='prayer';let tm=t[key].split(' ')[0];div.innerHTML=`<strong>${name}</strong><span>${tm}</span>`;$('prayerGrid').append(div);});let now=new Date(),keys=['Fajr','Dhuhr','Asr','Maghrib','Isha'];let next=keys.find(k=>{let [h,m]=t[k].split(' ')[0].split(':').map(Number);let dt=new Date();dt.setHours(h,m,0,0);return dt>now;})||'Fajr';$('nextPrayer').textContent='الصلاة القادمة: '+prayerNames[next]+' • '+t[next].split(' ')[0];}catch(e){status('تعذر تحميل مواقيت الصلاة. تحقق من اتصال الإنترنت.',$('prayerGrid'));$('nextPrayer').textContent='تعذر تحديد الصلاة القادمة';}}
+$('adhanFile').onchange=e=>{let f=e.target.files[0];if(f){$('adhanAudio').src=URL.createObjectURL(f);}};$('playAdhan').onclick=()=>{if(!$('adhanAudio').src){alert('اختَر ملف صوت الأذان من هاتفك أولًا.');return;}$('adhanAudio').play().catch(()=>alert('اضغط تشغيل من مشغل الصوت.'));};$('stopAdhan').onclick=()=>{$('adhanAudio').pause();$('adhanAudio').currentTime=0;};
+loadSurahs();loadPrayer();
+</script>
+</body></html>
