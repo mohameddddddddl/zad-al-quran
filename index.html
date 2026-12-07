@@ -29,6 +29,28 @@ main{padding:16px 14px 40px}.tabs{display:grid;grid-template-columns:repeat(3,1f
 .adhkar-list{display:grid;gap:10px}.dhikr{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px}.dhikr p{font:22px/1.9 'Amiri';margin:0 0 8px}.dhikr small{color:var(--muted)}.dhikr button{float:left}
 .counter{text-align:center;padding:22px}.count{font-size:54px;font-weight:800;color:var(--green);margin:12px}.counter-circle{width:180px;height:180px;border-radius:50%;border:8px solid var(--gold);display:grid;place-items:center;margin:18px auto;background:var(--soft)}.counter-circle button{width:145px;height:145px;border:0;border-radius:50%;background:var(--green);color:var(--bg);font-size:25px;font-weight:700}.prayer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.prayer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center}.prayer strong{display:block;color:var(--green);font-size:15px}.prayer span{font-size:19px;font-weight:700}.footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 5px}
 @media(max-width:560px){.surah-list{grid-template-columns:1fr}.hero{padding-top:16px}.tag{display:none}.quick-card{padding:10px 4px}.tabs{gap:6px}.tab{font-size:12px}.prayer-grid{grid-template-columns:repeat(2,1fr)}}
+
+.daily-card{background:linear-gradient(135deg,#103b30,#1e5b47);color:#fff;border:1px solid #c9a95f;border-radius:20px;padding:17px;margin:0 0 16px;box-shadow:0 12px 28px #153b2b20}
+.daily-head{display:flex;align-items:center;justify-content:space-between;color:#f0d99f;font-weight:700;font-size:12px}
+.daily-refresh{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:10px;padding:7px 10px}
+.daily-card h2{color:#f0d99f;margin:12px 0 4px}
+.daily-ayah{font:25px/2.05 'Amiri',serif;text-align:center;margin:10px 0;color:#fff8e7}
+.daily-ref{text-align:center;display:block;color:#e5d5aa}
+.daily-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:13px}
+.daily-actions .btn{background:#ffffff15;color:white;border-color:#ffffff45}
+.daily-actions .btn.primary{background:#e0c17b;color:#173b30;border-color:#e0c17b}
+.daily-tafsir{background:#ffffff12;border:1px solid #ffffff30;border-radius:12px;padding:12px;line-height:1.9;margin:12px 0 0;font-size:13px}
+.ayah{cursor:pointer;transition:background .15s;border-radius:10px}.ayah:active{background:var(--soft)}
+.ayah.saved{background:var(--soft);border-right:3px solid var(--gold);padding-right:9px}
+.ayah-hint{display:block;color:var(--muted);font:10px 'Cairo';margin-top:2px}
+.journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.journey-stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px 5px;text-align:center}
+.journey-stat strong{display:block;font-size:25px;color:var(--green)}.journey-stat span{font-size:11px;color:var(--muted)}
+.journey-progress{padding:16px}.progress-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.progress-track{height:12px;border-radius:20px;background:var(--soft);overflow:hidden}
+.progress-track div{height:100%;width:0;background:linear-gradient(90deg,#1c5948,#d6b875);border-radius:20px;transition:width .3s}
+@media(max-width:430px){.daily-ayah{font-size:22px}.daily-actions .btn{font-size:11px;padding:8px}.journey-stat{padding:12px 3px}}
+
 </style>
 </head>
 <body>
@@ -38,11 +60,19 @@ main{padding:16px 14px 40px}.tabs{display:grid;grid-template-columns:repeat(3,1f
 </header>
 <main>
 <nav class="tabs" aria-label="أقسام الموقع">
-<button class="tab active" data-panel="quran">📖 القرآن</button><button class="tab" data-panel="adhkar">🤲 الأذكار</button><button class="tab" data-panel="tasbeeh">📿 التسبيح</button><button class="tab" data-panel="prayer">🕌 الصلاة</button><button class="tab" data-panel="adhan">🔊 الأذان</button><button class="tab" data-panel="about">ℹ️ حول</button>
+<button class="tab active" data-panel="quran">📖 القرآن</button><button class="tab" data-panel="adhkar">🤲 الأذكار</button><button class="tab" data-panel="tasbeeh">📿 التسبيح</button><button class="tab" data-panel="prayer">🕌 الصلاة</button><button class="tab" data-panel="adhan">🔊 الأذان</button><button class="tab" data-panel="journey">🌟 رحلتي</button><button class="tab" data-panel="about">ℹ️ حول</button>
 </nav>
 <section id="quran" class="panel active">
+ <section class="daily-card" aria-labelledby="dailyTitle">
+  <div class="daily-head"><span>✨ وردك اليومي</span><button class="daily-refresh" id="newDailyAyah">آية أخرى ↻</button></div>
+  <h2 id="dailyTitle">آية اليوم</h2>
+  <p id="dailyAyahText" class="daily-ayah">جاري تحميل آية اليوم...</p>
+  <small id="dailyAyahRef" class="daily-ref"></small>
+  <div class="daily-actions"><button class="btn" id="dailyTafsir">📚 التفسير الميسر</button><button class="btn" id="copyDailyAyah">نسخ الآية</button><button class="btn primary" id="shareDailyAyah">مشاركة</button></div>
+  <p id="dailyTafsirText" class="daily-tafsir" hidden></p>
+ </section>
  <div class="quick"><div class="quick-card"><b id="surahCount">١١٤</b><small>سورة</small></div><div class="quick-card"><b>القرآن الكريم</b><small>بالرسم العثماني</small></div><div class="quick-card"><b>استماع</b><small>تلاوات قرآنية</small></div></div>
- <div id="reader" class="reader"><div class="reader-top"><div><h2 class="reader-title" id="readerTitle">سورة الفاتحة</h2><small id="readerMeta" class="muted"></small></div><button class="btn" id="closeReader">✕ إغلاق</button></div>
+ <div id="reader" class="reader"><div class="reader-top"><div><h2 class="reader-title" id="readerTitle">سورة الفاتحة</h2><small id="readerMeta" class="muted"></small></div><div class="tools"><button class="btn" id="resumeLastAyah">↩ آخر موضع</button><button class="btn" id="closeReader">✕ إغلاق</button></div></div>
  <div class="tools"><select id="reciter"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.abdulbasit">عبد الباسط عبد الصمد</option><option value="ar.husary">محمود خليل الحصري</option><option value="ar.minshawi">محمد صديق المنشاوي</option></select><button class="btn primary" id="playSurah">▶ استمع للسورة</button><button class="btn" id="stopAudio">■ إيقاف</button></div>
  <audio id="audio" controls style="width:100%;margin:5px 0 12px"></audio><div id="bismillah" class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div id="ayahs"><div class="status">اختر سورة للبدء</div></div></div>
  <div class="section-head"><h2>سور القرآن الكريم</h2><span class="muted">١١٤ سورة</span></div><input class="search" id="search" type="search" placeholder="ابحث عن اسم السورة..." autocomplete="off"><div id="surahList" class="surah-list"><div class="status">جاري تحميل السور...</div></div>
@@ -64,6 +94,17 @@ main{padding:16px 14px 40px}.tabs{display:grid;grid-template-columns:repeat(3,1f
 <section id="adhan" class="panel">
  <div class="section-head"><h2>🔊 مشغل الأذان</h2></div>
  <div class="card"><p>يمكنك اختيار ملف أذان محفوظ على هاتفك وتشغيله من هنا.</p><input type="file" id="adhanFile" accept="audio/*" class="search"><audio id="adhanAudio" controls style="width:100%"></audio><div class="tools"><button class="btn primary" id="playAdhan">▶ تشغيل الأذان</button><button class="btn" id="stopAdhan">■ إيقاف</button></div><small class="muted">ملاحظة: المتصفح لا يضمن تشغيل الأذان تلقائيًا في الخلفية أو عندما تكون الصفحة مغلقة. استخدم منبه الهاتف للتنبيه بمواعيد الصلاة.</small></div>
+</section>
+<section id="journey" class="panel">
+ <div class="section-head"><h2>🌟 رحلتي مع القرآن</h2><span class="muted">تقدمك محفوظ على هذا الجهاز</span></div>
+ <div class="journey-grid">
+  <div class="journey-stat"><strong id="journeySurahs">٠</strong><span>سور زرتها</span></div>
+  <div class="journey-stat"><strong id="journeyAyahs">٠</strong><span>آيات حفظت موضعها</span></div>
+  <div class="journey-stat"><strong id="journeyPercent">٠٪</strong><span>من آيات القرآن</span></div>
+ </div>
+ <div class="card journey-progress"><div class="progress-title"><b>رحلتك في القراءة</b><span id="journeyPercentLabel">٠٪</span></div><div class="progress-track"><div id="journeyProgressBar"></div></div><p class="muted">اضغط على أي آية أثناء القراءة لحفظ موضعك وإضافتها إلى تقدمك.</p></div>
+ <div class="card" style="margin-top:12px"><h2>آخر موضع وصلت إليه</h2><p id="lastReadLabel" class="muted">لم تحفظ موضع قراءة بعد.</p><button class="btn primary" id="resumeReading">↩ متابعة القراءة</button></div>
+ <button class="btn" id="resetJourney" style="margin-top:12px">إعادة ضبط سجل الرحلة</button>
 </section>
 <section id="about" class="panel"><div class="card"><h2>زاد القرآن</h2><p>موقع يساعدك على قراءة القرآن والاستماع إليه والمحافظة على الأذكار والتسبيح ومعرفة مواقيت الصلاة.</p><p class="muted">يحتاج اتصالًا بالإنترنت لتحميل نصوص القرآن ومواقيت الصلاة والتلاوات.</p><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><p style="text-align:center;font-weight:700;color:var(--green);direction:ltr">Developed by Mohamed Mahmoud</p></div></section>
 <div class="footer">زاد القرآن • تقبّل الله منا ومنكم صالح الأعمال<br><span dir="ltr">Developed by Mohamed Mahmoud</span></div>
@@ -96,6 +137,103 @@ const prayerNames={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',A
 async function loadPrayer(){try{let r=await fetch('https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5');if(!r.ok)throw 0;let j=await r.json(),t=j.data.timings,d=j.data.date.hijri;$('prayerDate').textContent=`${d.weekday.ar} ${d.day} ${d.month.ar} ${d.year} هـ`;$('prayerGrid').innerHTML='';Object.entries(prayerNames).forEach(([key,name])=>{let div=document.createElement('div');div.className='prayer';let tm=t[key].split(' ')[0];div.innerHTML=`<strong>${name}</strong><span>${tm}</span>`;$('prayerGrid').append(div);});let now=new Date(),keys=['Fajr','Dhuhr','Asr','Maghrib','Isha'];let next=keys.find(k=>{let [h,m]=t[k].split(' ')[0].split(':').map(Number);let dt=new Date();dt.setHours(h,m,0,0);return dt>now;})||'Fajr';$('nextPrayer').textContent='الصلاة القادمة: '+prayerNames[next]+' • '+t[next].split(' ')[0];}catch(e){status('تعذر تحميل مواقيت الصلاة. تحقق من اتصال الإنترنت.',$('prayerGrid'));$('nextPrayer').textContent='تعذر تحديد الصلاة القادمة';}}
 $('adhanFile').onchange=e=>{let f=e.target.files[0];if(f){$('adhanAudio').src=URL.createObjectURL(f);}};$('playAdhan').onclick=()=>{if(!$('adhanAudio').src){alert('اختَر ملف صوت الأذان من هاتفك أولًا.');return;}$('adhanAudio').play().catch(()=>alert('اضغط تشغيل من مشغل الصوت.'));};$('stopAdhan').onclick=()=>{$('adhanAudio').pause();$('adhanAudio').currentTime=0;};
 loadSurahs();loadPrayer();
+
+// آية اليوم والتفسير الميسر
+let dailyAyah = null;
+async function loadDailyAyah(){
+  $('dailyAyahText').textContent='جاري تحميل آية اليوم...';
+  $('dailyTafsirText').hidden=true;
+  try{
+    const response=await fetch(API+'/ayah/random');
+    if(!response.ok) throw new Error('daily');
+    dailyAyah=(await response.json()).data;
+    $('dailyAyahText').textContent=dailyAyah.text;
+    $('dailyAyahRef').textContent=`سورة ${dailyAyah.surah.name} • الآية ${arabic(dailyAyah.numberInSurah)}`;
+  }catch(e){
+    $('dailyAyahText').textContent='تعذر تحميل آية اليوم. تحقق من الإنترنت وحاول مرة أخرى.';
+    $('dailyAyahRef').textContent='';
+  }
+}
+$('newDailyAyah').onclick=loadDailyAyah;
+$('dailyTafsir').onclick=async()=>{
+  if(!dailyAyah)return;
+  const box=$('dailyTafsirText');
+  if(!box.hidden){box.hidden=true;return;}
+  box.hidden=false;box.textContent='جاري تحميل التفسير الميسر...';
+  try{
+    const r=await fetch(`${API}/ayah/${dailyAyah.number}/ar.muyassar`);
+    if(!r.ok)throw 0;
+    box.textContent=(await r.json()).data.text;
+  }catch(e){box.textContent='تعذر تحميل التفسير الآن. حاول مرة أخرى.';}
+};
+$('copyDailyAyah').onclick=async()=>{
+  if(!dailyAyah)return;
+  const txt=`${dailyAyah.text}\nسورة ${dailyAyah.surah.name} - الآية ${arabic(dailyAyah.numberInSurah)}\nزاد القرآن`;
+  try{await navigator.clipboard.writeText(txt);alert('تم نسخ الآية.');}
+  catch(e){alert('خاصية النسخ غير متاحة في هذا المتصفح.');}
+};
+$('shareDailyAyah').onclick=async()=>{
+  if(!dailyAyah)return;
+  const txt=`${dailyAyah.text}\nسورة ${dailyAyah.surah.name} - الآية ${arabic(dailyAyah.numberInSurah)}\nزاد القرآن`;
+  if(navigator.share){try{await navigator.share({title:'آية من القرآن الكريم',text:txt});}catch(e){}}
+  else {try{await navigator.clipboard.writeText(txt);alert('تم نسخ الآية لمشاركتها.');}catch(e){alert('تعذر المشاركة من هذا المتصفح.');}}
+};
+
+// سجل الرحلة وحفظ موضع القراءة
+const JOURNEY_KEY='zadJourneyV1';
+function getJourney(){try{return JSON.parse(localStorage.getItem(JOURNEY_KEY))||{surahs:[],ayahs:[],last:null};}catch(e){return {surahs:[],ayahs:[],last:null};}}
+function saveJourney(j){localStorage.setItem(JOURNEY_KEY,JSON.stringify(j));updateJourney();}
+function updateJourney(){
+  const j=getJourney(),pct=Math.min(100,(j.ayahs.length/6236)*100);
+  $('journeySurahs').textContent=arabic(j.surahs.length);
+  $('journeyAyahs').textContent=arabic(j.ayahs.length);
+  $('journeyPercent').textContent=arabic(pct.toFixed(1))+'٪';
+  $('journeyPercentLabel').textContent=arabic(pct.toFixed(1))+'٪';
+  $('journeyProgressBar').style.width=pct+'%';
+  $('lastReadLabel').textContent=j.last?`سورة ${j.last.surahName} • الآية ${arabic(j.last.ayah)}`:'لم تحفظ موضع قراءة بعد.';
+  $('resumeReading').disabled=!j.last;
+  $('resumeLastAyah').disabled=!j.last;
+}
+function markAyah(surah,ayah,globalNumber){
+  const j=getJourney();
+  if(!j.surahs.includes(surah.number))j.surahs.push(surah.number);
+  if(!j.ayahs.includes(globalNumber))j.ayahs.push(globalNumber);
+  j.last={surahNumber:surah.number,surahName:surah.name,ayah,globalNumber};
+  saveJourney(j);
+}
+function resumeJourney(){
+  const j=getJourney();if(!j.last)return;
+  openSurah(j.last.surahNumber).then(()=>{
+    const el=document.querySelector(`[data-global-ayah="${j.last.globalNumber}"]`);
+    if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('saved');}
+  });
+}
+$('resumeReading').onclick=resumeJourney;
+$('resumeLastAyah').onclick=resumeJourney;
+$('resetJourney').onclick=()=>{
+  if(confirm('هل تريد إعادة ضبط سجل رحلتك مع القرآن؟')){localStorage.removeItem(JOURNEY_KEY);updateJourney();}
+};
+
+// عند الضغط على آية يتم حفظ موضع القراءة على الجهاز
+const originalOpenSurah=openSurah;
+openSurah=async function(n){
+  await originalOpenSurah(n);
+  if(!currentSurah)return;
+  const j=getJourney();
+  let globalNo=surahs.slice(0,n-1).reduce((sum,s)=>sum+s.numberOfAyahs,0);
+  $('ayahs').querySelectorAll('.ayah').forEach((p,index)=>{
+    const number=globalNo+index+1;
+    p.dataset.globalAyah=number;
+    p.title='اضغط لحفظ موضع القراءة';
+    const hint=document.createElement('small');hint.className='ayah-hint';hint.textContent='اضغط لحفظ موضعك • 🔖';
+    p.append(hint);
+    if(j.ayahs.includes(number))p.classList.add('saved');
+    p.onclick=()=>{markAyah(currentSurah,index+1,number);p.classList.add('saved');};
+  });
+};
+updateJourney();
+loadDailyAyah();
+
 
 let deferredInstallPrompt = null;
 const installButton = $('installBtn');
