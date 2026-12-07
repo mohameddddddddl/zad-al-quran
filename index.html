@@ -14,6 +14,7 @@
 <title>زاد القرآن</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+@font-face{font-family:'KFGQPC Screens';src:url('./KFGQPC-Screens-Regular.ttf') format('truetype');font-display:swap;}
 :root{--bg:#f6f4ec;--card:#fffefa;--ink:#25352e;--muted:#77847c;--green:#123d32;--green2:#1c5948;--gold:#d6b875;--line:#e8e3d6;--soft:#edf2ec;--shadow:0 8px 25px #173b2c0b}
 [data-theme="dark"]{--bg:#101a17;--card:#192621;--ink:#e9eee9;--muted:#a4b2a9;--green:#d7e8dc;--green2:#b9d4c3;--gold:#d6b875;--line:#304139;--soft:#26382f;--shadow:0 8px 25px #0003}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',sans-serif;transition:.2s}button,input,select{font:inherit}button{cursor:pointer}
@@ -25,32 +26,10 @@ main{padding:16px 14px 40px}.tabs{display:grid;grid-template-columns:repeat(3,1f
 .panel{display:none}.panel.active{display:block}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 11px}h2{font-size:18px;margin:0;color:var(--green)}.muted{color:var(--muted);font-size:12px}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}.quick-card,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow)}.quick-card{text-align:center}.quick-card b{display:block;color:var(--green);font-size:17px}.quick-card small{color:var(--muted);font-size:11px}
 .search{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:12px;margin:0 0 12px;outline:none}.surah-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.surah{display:flex;align-items:center;gap:10px;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;min-width:0;color:var(--ink)}.num{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;background:var(--soft);color:var(--green);border-radius:10px;font-weight:700}.surah-info{min-width:0;flex:1}.surah-info strong{display:block;font-size:14px}.surah-info small{display:block;color:var(--muted);font-size:10px}.surah-name{font:19px 'Amiri';color:var(--green)}
-.reader{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0}.reader.active{display:block}.reader-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.reader-title{font:27px 'Amiri';color:var(--green);margin:0}.tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}select,.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 11px;color:var(--ink)}.btn.primary{background:var(--green);color:var(--bg);border-color:var(--green)}.bismillah{text-align:center;font:26px 'Amiri';color:var(--green);padding:13px 4px;border-bottom:1px solid var(--line)}.ayah{font:24px/2.1 'Amiri';padding:10px 3px;border-bottom:1px solid var(--line);margin:0}.ayah-number{font:12px 'Cairo';color:#b08b45;border:1px solid #c9ad70;border-radius:50%;width:27px;height:27px;display:inline-grid;place-items:center;margin:0 4px}.status{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+.reader{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0}.reader.active{display:block}.reader-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.reader-title{font:27px 'Amiri';color:var(--green);margin:0}.tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}select,.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 11px;color:var(--ink)}.btn.primary{background:var(--green);color:var(--bg);border-color:var(--green)}.bismillah{text-align:center;font:26px 'Amiri';color:var(--green);padding:13px 4px;border-bottom:1px solid var(--line)}.ayah{font:24px/2.1 'Amiri';padding:10px 3px;border-bottom:1px solid var(--line);margin:0}.king-fahd .ayah,.king-fahd .bismillah{font-family:'KFGQPC Screens','Amiri',serif}.king-fahd .ayah{font-size:25px;line-height:2.15}.ayah-number{font:12px 'Cairo';color:#b08b45;border:1px solid #c9ad70;border-radius:50%;width:27px;height:27px;display:inline-grid;place-items:center;margin:0 4px}.status{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 .adhkar-list{display:grid;gap:10px}.dhikr{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px}.dhikr p{font:22px/1.9 'Amiri';margin:0 0 8px}.dhikr small{color:var(--muted)}.dhikr button{float:left}
 .counter{text-align:center;padding:22px}.count{font-size:54px;font-weight:800;color:var(--green);margin:12px}.counter-circle{width:180px;height:180px;border-radius:50%;border:8px solid var(--gold);display:grid;place-items:center;margin:18px auto;background:var(--soft)}.counter-circle button{width:145px;height:145px;border:0;border-radius:50%;background:var(--green);color:var(--bg);font-size:25px;font-weight:700}.prayer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.prayer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center}.prayer strong{display:block;color:var(--green);font-size:15px}.prayer span{font-size:19px;font-weight:700}.footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 5px}
 @media(max-width:560px){.surah-list{grid-template-columns:1fr}.hero{padding-top:16px}.tag{display:none}.quick-card{padding:10px 4px}.tabs{gap:6px}.tab{font-size:12px}.prayer-grid{grid-template-columns:repeat(2,1fr)}}
-
-.daily-card{background:linear-gradient(135deg,#103b30,#1e5b47);color:#fff;border:1px solid #c9a95f;border-radius:20px;padding:17px;margin:0 0 16px;box-shadow:0 12px 28px #153b2b20}
-.daily-head{display:flex;align-items:center;justify-content:space-between;color:#f0d99f;font-weight:700;font-size:12px}
-.daily-refresh{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:10px;padding:7px 10px}
-.daily-card h2{color:#f0d99f;margin:12px 0 4px}
-.daily-ayah{font:25px/2.05 'Amiri',serif;text-align:center;margin:10px 0;color:#fff8e7}
-.daily-ref{text-align:center;display:block;color:#e5d5aa}
-.daily-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:13px}
-.daily-actions .btn{background:#ffffff15;color:white;border-color:#ffffff45}
-.daily-actions .btn.primary{background:#e0c17b;color:#173b30;border-color:#e0c17b}
-.daily-tafsir{background:#ffffff12;border:1px solid #ffffff30;border-radius:12px;padding:12px;line-height:1.9;margin:12px 0 0;font-size:13px}
-.ayah{cursor:pointer;transition:background .15s;border-radius:10px}.ayah:active{background:var(--soft)}
-.ayah.saved{background:var(--soft);border-right:3px solid var(--gold);padding-right:9px}
-.ayah-hint{display:block;color:var(--muted);font:10px 'Cairo';margin-top:2px}
-.journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
-.journey-stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px 5px;text-align:center}
-.journey-stat strong{display:block;font-size:25px;color:var(--green)}.journey-stat span{font-size:11px;color:var(--muted)}
-.journey-progress{padding:16px}.progress-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.progress-track{height:12px;border-radius:20px;background:var(--soft);overflow:hidden}
-.progress-track div{height:100%;width:0;background:linear-gradient(90deg,#1c5948,#d6b875);border-radius:20px;transition:width .3s}
-@media(max-width:430px){.daily-ayah{font-size:22px}.daily-actions .btn{font-size:11px;padding:8px}.journey-stat{padding:12px 3px}}
-
 </style>
 </head>
 <body>
@@ -60,47 +39,14 @@ main{padding:16px 14px 40px}.tabs{display:grid;grid-template-columns:repeat(3,1f
 </header>
 <main>
 <nav class="tabs" aria-label="أقسام الموقع">
-<button class="tab active" data-panel="quran">📖 القرآن</button><button class="tab" data-panel="hadith">📚 مكتبة الحديث</button><button class="tab" data-panel="adhkar">🤲 الأذكار</button><button class="tab" data-panel="tasbeeh">📿 التسبيح</button><button class="tab" data-panel="prayer">🕌 الصلاة</button><button class="tab" data-panel="adhan">🔊 الأذان</button><button class="tab" data-panel="journey">🌟 رحلتي</button><button class="tab" data-panel="about">ℹ️ حول</button>
+<button class="tab active" data-panel="quran">📖 القرآن</button><button class="tab" data-panel="adhkar">🤲 الأذكار</button><button class="tab" data-panel="tasbeeh">📿 التسبيح</button><button class="tab" data-panel="prayer">🕌 الصلاة</button><button class="tab" data-panel="adhan">🔊 الأذان</button><button class="tab" data-panel="about">ℹ️ حول</button>
 </nav>
 <section id="quran" class="panel active">
- <section class="daily-card" aria-labelledby="dailyTitle">
-  <div class="daily-head"><span>✨ وردك اليومي</span><button class="daily-refresh" id="newDailyAyah">آية أخرى ↻</button></div>
-  <h2 id="dailyTitle">آية اليوم</h2>
-  <p id="dailyAyahText" class="daily-ayah">جاري تحميل آية اليوم...</p>
-  <small id="dailyAyahRef" class="daily-ref"></small>
-  <div class="daily-actions"><button class="btn" id="dailyTafsir">📚 التفسير الميسر</button><button class="btn" id="copyDailyAyah">نسخ الآية</button><button class="btn primary" id="shareDailyAyah">مشاركة</button></div>
-  <p id="dailyTafsirText" class="daily-tafsir" hidden></p>
- </section>
  <div class="quick"><div class="quick-card"><b id="surahCount">١١٤</b><small>سورة</small></div><div class="quick-card"><b>القرآن الكريم</b><small>بالرسم العثماني</small></div><div class="quick-card"><b>استماع</b><small>تلاوات قرآنية</small></div></div>
- <div id="reader" class="reader"><div class="reader-top"><div><h2 class="reader-title" id="readerTitle">سورة الفاتحة</h2><small id="readerMeta" class="muted"></small></div><div class="tools"><button class="btn" id="resumeLastAyah">↩ آخر موضع</button><button class="btn" id="closeReader">✕ إغلاق</button></div></div>
- <div class="tools"><select id="reciter"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.abdulbasit">عبد الباسط عبد الصمد</option><option value="ar.husary">محمود خليل الحصري</option><option value="ar.minshawi">محمد صديق المنشاوي</option></select><button class="btn primary" id="playSurah">▶ استمع للسورة</button><button class="btn" id="stopAudio">■ إيقاف</button></div>
+ <div id="reader" class="reader"><div class="reader-top"><div><h2 class="reader-title" id="readerTitle">سورة الفاتحة</h2><small id="readerMeta" class="muted"></small></div><button class="btn" id="closeReader">✕ إغلاق</button></div>
+ <div class="tools"><button class="btn" id="fontToggle" type="button" aria-pressed="false">الخط: الرسم العثماني</button><select id="reciter"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.abdulbasit">عبد الباسط عبد الصمد</option><option value="ar.husary">محمود خليل الحصري</option><option value="ar.minshawi">محمد صديق المنشاوي</option></select><button class="btn primary" id="playSurah">▶ استمع للسورة</button><button class="btn" id="stopAudio">■ إيقاف</button></div>
  <audio id="audio" controls style="width:100%;margin:5px 0 12px"></audio><div id="bismillah" class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div id="ayahs"><div class="status">اختر سورة للبدء</div></div></div>
  <div class="section-head"><h2>سور القرآن الكريم</h2><span class="muted">١١٤ سورة</span></div><input class="search" id="search" type="search" placeholder="ابحث عن اسم السورة..." autocomplete="off"><div id="surahList" class="surah-list"><div class="status">جاري تحميل السور...</div></div>
-</section>
-<section id="hadith" class="panel">
- <section class="daily-card" aria-labelledby="dailyHadithTitle">
-  <div class="daily-head"><span>📜 حديث اليوم</span><button class="daily-refresh" id="refreshDailyHadith">تحديث ↻</button></div>
-  <h2 id="dailyHadithTitle">حديث اليوم</h2>
-  <p id="dailyHadithText" class="daily-ayah">جاري تحميل الحديث...</p>
-  <small id="dailyHadithRef" class="daily-ref"></small>
-  <div class="daily-actions">
-   <button class="btn" id="copyDailyHadith">نسخ الحديث</button>
-   <button class="btn primary" id="shareDailyHadith">مشاركة الحديث</button>
-  </div>
- </section>
- <div class="card">
-  <div class="section-head"><h2>📚 مكتبة الأحاديث</h2><span class="muted">17 كتابًا</span></div>
-  <p class="muted">تصفح الأحاديث حسب الكتاب والصفحة. يتم تحميل 50 حديثًا فقط في كل مرة لتوفير الإنترنت.</p>
-  <label for="hadithBook" class="muted">اختر كتاب الحديث</label>
-  <select id="hadithBook" class="search" style="width:100%;margin:8px 0 12px"></select>
-  <div class="row" style="display:flex;gap:8px;align-items:center">
-   <button class="btn" id="hadithPrev">السابق</button>
-   <span id="hadithPageLabel" class="muted" style="flex:1;text-align:center">صفحة 1</span>
-   <button class="btn" id="hadithNext">التالي</button>
-  </div>
-  <div id="hadithResults" class="adhkar-list" style="margin-top:12px"><div class="status">جاري تجهيز المكتبة...</div></div>
- </div>
- <p class="muted" style="text-align:center;margin-top:12px">تُنسب الأحاديث إلى كتبها ومصادرها. قد تختلف أرقام الروايات باختلاف الطبعات والترقيم.</p>
 </section>
 <section id="adhkar" class="panel">
  <div class="section-head"><h2>🤲 الأذكار</h2><span class="muted">أذكار مختارة</span></div>
@@ -120,125 +66,23 @@ main{padding:16px 14px 40px}.tabs{display:grid;grid-template-columns:repeat(3,1f
  <div class="section-head"><h2>🔊 مشغل الأذان</h2></div>
  <div class="card"><p>يمكنك اختيار ملف أذان محفوظ على هاتفك وتشغيله من هنا.</p><input type="file" id="adhanFile" accept="audio/*" class="search"><audio id="adhanAudio" controls style="width:100%"></audio><div class="tools"><button class="btn primary" id="playAdhan">▶ تشغيل الأذان</button><button class="btn" id="stopAdhan">■ إيقاف</button></div><small class="muted">ملاحظة: المتصفح لا يضمن تشغيل الأذان تلقائيًا في الخلفية أو عندما تكون الصفحة مغلقة. استخدم منبه الهاتف للتنبيه بمواعيد الصلاة.</small></div>
 </section>
-<section id="journey" class="panel">
- <div class="section-head"><h2>🌟 رحلتي مع القرآن</h2><span class="muted">تقدمك محفوظ على هذا الجهاز</span></div>
- <div class="journey-grid">
-  <div class="journey-stat"><strong id="journeySurahs">٠</strong><span>سور زرتها</span></div>
-  <div class="journey-stat"><strong id="journeyAyahs">٠</strong><span>آيات حفظت موضعها</span></div>
-  <div class="journey-stat"><strong id="journeyPercent">٠٪</strong><span>من آيات القرآن</span></div>
- </div>
- <div class="card journey-progress"><div class="progress-title"><b>رحلتك في القراءة</b><span id="journeyPercentLabel">٠٪</span></div><div class="progress-track"><div id="journeyProgressBar"></div></div><p class="muted">اضغط على أي آية أثناء القراءة لحفظ موضعك وإضافتها إلى تقدمك.</p></div>
- <div class="card" style="margin-top:12px"><h2>آخر موضع وصلت إليه</h2><p id="lastReadLabel" class="muted">لم تحفظ موضع قراءة بعد.</p><button class="btn primary" id="resumeReading">↩ متابعة القراءة</button></div>
- <button class="btn" id="resetJourney" style="margin-top:12px">إعادة ضبط سجل الرحلة</button>
-</section>
 <section id="about" class="panel"><div class="card"><h2>زاد القرآن</h2><p>موقع يساعدك على قراءة القرآن والاستماع إليه والمحافظة على الأذكار والتسبيح ومعرفة مواقيت الصلاة.</p><p class="muted">يحتاج اتصالًا بالإنترنت لتحميل نصوص القرآن ومواقيت الصلاة والتلاوات.</p><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><p style="text-align:center;font-weight:700;color:var(--green);direction:ltr">Developed by Mohamed Mahmoud</p></div></section>
 <div class="footer">زاد القرآن • تقبّل الله منا ومنكم صالح الأعمال<br><span dir="ltr">Developed by Mohamed Mahmoud</span></div>
 </main>
 <script>
 const API='https://api.alquran.cloud/v1', $=id=>document.getElementById(id);
 const arabic=n=>Number(n).toLocaleString('ar-EG');
+// Quran display font preference (kept separate from reading progress and other saved data)
+let quranFont=localStorage.getItem('zadQuranFont')||'uthmani';
+function applyQuranFont(){
+ const king=quranFont==='king-fahd';
+ document.documentElement.classList.toggle('king-fahd',king);
+ const button=$('fontToggle');
+ if(button){button.textContent=king?'الخط: مصحف الملك فهد':'الخط: الرسم العثماني';button.setAttribute('aria-pressed',String(king));}
+}
+$('fontToggle').onclick=()=>{quranFont=quranFont==='king-fahd'?'uthmani':'king-fahd';localStorage.setItem('zadQuranFont',quranFont);applyQuranFont();};
+applyQuranFont();
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.panel));}));
-
-// مكتبة الأحاديث: 17 مجموعة حديثية مع تصفح صفحات ومشاركة
-const HADITH_API='https://uthumany.github.io/all-hadith-books/api';
-const HADITH_BOOKS=[
- ['bukhari','صحيح البخاري'],['muslim','صحيح مسلم'],['abudawud','سنن أبي داود'],
- ['tirmidhi','جامع الترمذي'],['nasai','سنن النسائي'],['ibnmajah','سنن ابن ماجه'],
- ['malik','موطأ مالك'],['ahmed','مسند أحمد'],['darimi','سنن الدارمي'],
- ['riyad-al-salihin','رياض الصالحين'],['shamail-al-muhammadiyah','الشمائل المحمدية'],
- ['bulugh-al-maram','بلوغ المرام'],['al-adab-al-mufrad','الأدب المفرد'],
- ['mishkat-al-masabih','مشكاة المصابيح'],['nawawi-40','الأربعون النووية'],
- ['qudsi-40','الأربعون القدسية'],['waliullah-40','أربعون الشاه ولي الله']
-];
-let hadithPage=1, hadithDailyRecord=null, hadithItems=[];
-function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function getHadithArabic(item){
- return item?.arabic || item?.hadith?.arabic || item?.text_ar || item?.text || item?.body || '';
-}
-function getHadithNumber(item,index){return item?.id ?? item?.number ?? item?.hadithNumber ?? index+1;}
-function getHadithChapter(item){return item?.chapter?.name || item?.chapterName || item?.chapter || '';}
-function shareHadith(text,ref){
- const full=`${text}\n${ref}\nزاد القرآن`;
- if(navigator.share){navigator.share({title:'حديث من زاد القرآن',text:full}).catch(()=>{});}
- else if(navigator.clipboard){navigator.clipboard.writeText(full).then(()=>alert('تم نسخ الحديث لمشاركته.')).catch(()=>alert('تعذر النسخ في هذا المتصفح.'));}
- else alert('المشاركة غير مدعومة في هذا المتصفح.');
-}
-async function fetchHadithPage(slug,page){
- const r=await fetch(`${HADITH_API}/${slug}/page/${page}.json`);
- if(!r.ok)throw new Error('hadith page');
- return await r.json();
-}
-function renderHadithItems(items,slug){
- const target=$('hadithResults');target.innerHTML='';
- if(!items.length){target.innerHTML='<div class="status">لا توجد أحاديث في هذه الصفحة.</div>';return;}
- const bookName=HADITH_BOOKS.find(x=>x[0]===slug)?.[1]||slug;
- items.forEach((item,index)=>{
-  const text=getHadithArabic(item);
-  const number=getHadithNumber(item,index);
-  const card=document.createElement('article');card.className='dhikr';
-  const p=document.createElement('p');p.textContent=text||'النص العربي غير متاح في هذا السجل.';
-  const small=document.createElement('small');small.textContent=`${bookName} • حديث ${number}`;
-  const btn=document.createElement('button');btn.className='btn primary';btn.textContent='مشاركة';
-  btn.onclick=()=>shareHadith(text,`${bookName} • حديث ${number}`);
-  const copy=document.createElement('button');copy.className='btn';copy.textContent='نسخ';
-  copy.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(`${text}\n${bookName} • حديث ${number}`).then(()=>alert('تم النسخ.')).catch(()=>alert('تعذر النسخ.'));};
-  card.append(p,small,document.createElement('br'),btn,copy);target.append(card);
- });
-}
-async function loadHadithPage(){
- const slug=$('hadithBook').value;
- $('hadithPageLabel').textContent=`صفحة ${arabic(hadithPage)}`;
- status('جاري تحميل الأحاديث...', $('hadithResults'));
- try{
-  const data=await fetchHadithPage(slug,hadithPage);
-  hadithItems=Array.isArray(data.items)?data.items:(Array.isArray(data.data?.items)?data.data.items:[]);
-  renderHadithItems(hadithItems,slug);
-  $('hadithPrev').disabled=hadithPage<=1;
-  $('hadithNext').disabled=hadithItems.length<50;
- }catch(e){
-  status('تعذر تحميل الأحاديث الآن. تأكد من اتصال الإنترنت وحاول مرة أخرى.', $('hadithResults'));
- }
-}
-function initHadithLibrary(){
- $('hadithBook').innerHTML=HADITH_BOOKS.map(([slug,name])=>`<option value="${slug}">${name}</option>`).join('');
- $('hadithBook').onchange=()=>{hadithPage=1;loadHadithPage();};
- $('hadithPrev').onclick=()=>{if(hadithPage>1){hadithPage--;loadHadithPage();}};
- $('hadithNext').onclick=()=>{hadithPage++;loadHadithPage();};
- loadHadithPage();
- loadDailyHadith();
-}
-async function loadDailyHadith(){
- $('dailyHadithText').textContent='جاري تحميل حديث اليوم...';
- try{
-  // يختار كتابًا وصفحة وفق تاريخ اليوم، فيتغير الحديث تلقائيًا كل يوم.
-  const start=new Date(new Date().getFullYear(),0,0);
-  const day=Math.floor((Date.now()-start.getTime())/86400000);
-  const book=HADITH_BOOKS[day%HADITH_BOOKS.length];
-  const page=await fetchHadithPage(book[0],Math.floor(day/HADITH_BOOKS.length)%12+1);
-  const items=Array.isArray(page.items)?page.items:[];
-  if(!items.length)throw new Error('empty daily');
-  const item=items[day%items.length];
-  const text=getHadithArabic(item);
-  const number=getHadithNumber(item,day%items.length);
-  if(!text)throw new Error('no arabic');
-  hadithDailyRecord={text,reference:`${book[1]} • حديث ${number}`};
-  $('dailyHadithText').textContent=text;
-  $('dailyHadithRef').textContent=hadithDailyRecord.reference;
- }catch(e){
-  $('dailyHadithText').textContent='تعذر تحميل حديث اليوم حاليًا. جرّب مرة أخرى بعد التأكد من الإنترنت.';
-  $('dailyHadithRef').textContent='';
- }
-}
-$('refreshDailyHadith').onclick=loadDailyHadith;
-$('copyDailyHadith').onclick=()=>{
- if(!hadithDailyRecord)return;
- if(navigator.clipboard)navigator.clipboard.writeText(`${hadithDailyRecord.text}\n${hadithDailyRecord.reference}\nزاد القرآن`).then(()=>alert('تم نسخ الحديث.')).catch(()=>alert('تعذر النسخ.'));
-};
-$('shareDailyHadith').onclick=()=>{
- if(hadithDailyRecord)shareHadith(hadithDailyRecord.text,hadithDailyRecord.reference);
-};
-initHadithLibrary();
-
 const savedTheme=localStorage.getItem('zadTheme')||'light';document.documentElement.dataset.theme=savedTheme;$('themeBtn').textContent=savedTheme==='dark'?'☀️':'🌙';
 $('themeBtn').onclick=()=>{let t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('zadTheme',t);$('themeBtn').textContent=t==='dark'?'☀️':'🌙';};
 let surahs=[],currentSurah=null;
@@ -263,103 +107,6 @@ const prayerNames={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',A
 async function loadPrayer(){try{let r=await fetch('https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5');if(!r.ok)throw 0;let j=await r.json(),t=j.data.timings,d=j.data.date.hijri;$('prayerDate').textContent=`${d.weekday.ar} ${d.day} ${d.month.ar} ${d.year} هـ`;$('prayerGrid').innerHTML='';Object.entries(prayerNames).forEach(([key,name])=>{let div=document.createElement('div');div.className='prayer';let tm=t[key].split(' ')[0];div.innerHTML=`<strong>${name}</strong><span>${tm}</span>`;$('prayerGrid').append(div);});let now=new Date(),keys=['Fajr','Dhuhr','Asr','Maghrib','Isha'];let next=keys.find(k=>{let [h,m]=t[k].split(' ')[0].split(':').map(Number);let dt=new Date();dt.setHours(h,m,0,0);return dt>now;})||'Fajr';$('nextPrayer').textContent='الصلاة القادمة: '+prayerNames[next]+' • '+t[next].split(' ')[0];}catch(e){status('تعذر تحميل مواقيت الصلاة. تحقق من اتصال الإنترنت.',$('prayerGrid'));$('nextPrayer').textContent='تعذر تحديد الصلاة القادمة';}}
 $('adhanFile').onchange=e=>{let f=e.target.files[0];if(f){$('adhanAudio').src=URL.createObjectURL(f);}};$('playAdhan').onclick=()=>{if(!$('adhanAudio').src){alert('اختَر ملف صوت الأذان من هاتفك أولًا.');return;}$('adhanAudio').play().catch(()=>alert('اضغط تشغيل من مشغل الصوت.'));};$('stopAdhan').onclick=()=>{$('adhanAudio').pause();$('adhanAudio').currentTime=0;};
 loadSurahs();loadPrayer();
-
-// آية اليوم والتفسير الميسر
-let dailyAyah = null;
-async function loadDailyAyah(){
-  $('dailyAyahText').textContent='جاري تحميل آية اليوم...';
-  $('dailyTafsirText').hidden=true;
-  try{
-    const response=await fetch(API+'/ayah/random');
-    if(!response.ok) throw new Error('daily');
-    dailyAyah=(await response.json()).data;
-    $('dailyAyahText').textContent=dailyAyah.text;
-    $('dailyAyahRef').textContent=`سورة ${dailyAyah.surah.name} • الآية ${arabic(dailyAyah.numberInSurah)}`;
-  }catch(e){
-    $('dailyAyahText').textContent='تعذر تحميل آية اليوم. تحقق من الإنترنت وحاول مرة أخرى.';
-    $('dailyAyahRef').textContent='';
-  }
-}
-$('newDailyAyah').onclick=loadDailyAyah;
-$('dailyTafsir').onclick=async()=>{
-  if(!dailyAyah)return;
-  const box=$('dailyTafsirText');
-  if(!box.hidden){box.hidden=true;return;}
-  box.hidden=false;box.textContent='جاري تحميل التفسير الميسر...';
-  try{
-    const r=await fetch(`${API}/ayah/${dailyAyah.number}/ar.muyassar`);
-    if(!r.ok)throw 0;
-    box.textContent=(await r.json()).data.text;
-  }catch(e){box.textContent='تعذر تحميل التفسير الآن. حاول مرة أخرى.';}
-};
-$('copyDailyAyah').onclick=async()=>{
-  if(!dailyAyah)return;
-  const txt=`${dailyAyah.text}\nسورة ${dailyAyah.surah.name} - الآية ${arabic(dailyAyah.numberInSurah)}\nزاد القرآن`;
-  try{await navigator.clipboard.writeText(txt);alert('تم نسخ الآية.');}
-  catch(e){alert('خاصية النسخ غير متاحة في هذا المتصفح.');}
-};
-$('shareDailyAyah').onclick=async()=>{
-  if(!dailyAyah)return;
-  const txt=`${dailyAyah.text}\nسورة ${dailyAyah.surah.name} - الآية ${arabic(dailyAyah.numberInSurah)}\nزاد القرآن`;
-  if(navigator.share){try{await navigator.share({title:'آية من القرآن الكريم',text:txt});}catch(e){}}
-  else {try{await navigator.clipboard.writeText(txt);alert('تم نسخ الآية لمشاركتها.');}catch(e){alert('تعذر المشاركة من هذا المتصفح.');}}
-};
-
-// سجل الرحلة وحفظ موضع القراءة
-const JOURNEY_KEY='zadJourneyV1';
-function getJourney(){try{return JSON.parse(localStorage.getItem(JOURNEY_KEY))||{surahs:[],ayahs:[],last:null};}catch(e){return {surahs:[],ayahs:[],last:null};}}
-function saveJourney(j){localStorage.setItem(JOURNEY_KEY,JSON.stringify(j));updateJourney();}
-function updateJourney(){
-  const j=getJourney(),pct=Math.min(100,(j.ayahs.length/6236)*100);
-  $('journeySurahs').textContent=arabic(j.surahs.length);
-  $('journeyAyahs').textContent=arabic(j.ayahs.length);
-  $('journeyPercent').textContent=arabic(pct.toFixed(1))+'٪';
-  $('journeyPercentLabel').textContent=arabic(pct.toFixed(1))+'٪';
-  $('journeyProgressBar').style.width=pct+'%';
-  $('lastReadLabel').textContent=j.last?`سورة ${j.last.surahName} • الآية ${arabic(j.last.ayah)}`:'لم تحفظ موضع قراءة بعد.';
-  $('resumeReading').disabled=!j.last;
-  $('resumeLastAyah').disabled=!j.last;
-}
-function markAyah(surah,ayah,globalNumber){
-  const j=getJourney();
-  if(!j.surahs.includes(surah.number))j.surahs.push(surah.number);
-  if(!j.ayahs.includes(globalNumber))j.ayahs.push(globalNumber);
-  j.last={surahNumber:surah.number,surahName:surah.name,ayah,globalNumber};
-  saveJourney(j);
-}
-function resumeJourney(){
-  const j=getJourney();if(!j.last)return;
-  openSurah(j.last.surahNumber).then(()=>{
-    const el=document.querySelector(`[data-global-ayah="${j.last.globalNumber}"]`);
-    if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('saved');}
-  });
-}
-$('resumeReading').onclick=resumeJourney;
-$('resumeLastAyah').onclick=resumeJourney;
-$('resetJourney').onclick=()=>{
-  if(confirm('هل تريد إعادة ضبط سجل رحلتك مع القرآن؟')){localStorage.removeItem(JOURNEY_KEY);updateJourney();}
-};
-
-// عند الضغط على آية يتم حفظ موضع القراءة على الجهاز
-const originalOpenSurah=openSurah;
-openSurah=async function(n){
-  await originalOpenSurah(n);
-  if(!currentSurah)return;
-  const j=getJourney();
-  let globalNo=surahs.slice(0,n-1).reduce((sum,s)=>sum+s.numberOfAyahs,0);
-  $('ayahs').querySelectorAll('.ayah').forEach((p,index)=>{
-    const number=globalNo+index+1;
-    p.dataset.globalAyah=number;
-    p.title='اضغط لحفظ موضع القراءة';
-    const hint=document.createElement('small');hint.className='ayah-hint';hint.textContent='اضغط لحفظ موضعك • 🔖';
-    p.append(hint);
-    if(j.ayahs.includes(number))p.classList.add('saved');
-    p.onclick=()=>{markAyah(currentSurah,index+1,number);p.classList.add('saved');};
-  });
-};
-updateJourney();
-loadDailyAyah();
-
 
 let deferredInstallPrompt = null;
 const installButton = $('installBtn');
